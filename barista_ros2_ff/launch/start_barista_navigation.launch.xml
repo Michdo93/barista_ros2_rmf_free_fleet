@@ -1,0 +1,14 @@
+<?xml version='1.0' ?>
+<launch>
+
+  <arg name="map_file" default="$(find-pkg-share barista_ros2_ff)/maps/world.yaml"/>
+  <arg name="param_dir" default="$(find-pkg-share barista_ros2_ff)/params"/>
+
+  <include file="$(find-pkg-share barista_ros2_navigation)/launch/navigation2.launch.py">
+    <arg name="use_sim_time" value="True"/>
+    <arg name="map" value="$(var map_file)"/>
+    <arg name="params_file" value="$(var param_dir)/barista.yaml"/>
+  </include>
+
+</launch>
+

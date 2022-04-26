@@ -12,3 +12,15 @@ ros2 launch barista_ros2_ff barista_world_ff_server.launch.xml
 ros2 launch barista_ros2_ff barista_turtlebot3_world_ff.launch.xml
 
 
+################################################
+# Working Server with Barista using navigation 2
+################################################
+
+
+# Start Simulation + Barista client for FF
+ros2 launch barista_ros2_ff barista_world_ff.launch.xml
+
+# Start FF Server for fleet called "barista"
+ros2 launch barista_ros2_ff barista_world_ff_server.launch.xml
+
+

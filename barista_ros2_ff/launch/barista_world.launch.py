@@ -55,7 +55,8 @@ def generate_launch_description():
         ),
         launch_arguments={
             'x_pose': x_pose,
-            'y_pose': y_pose
+            'y_pose': y_pose,
+            'entity_name': "barista_1"
         }.items()
     )
 
