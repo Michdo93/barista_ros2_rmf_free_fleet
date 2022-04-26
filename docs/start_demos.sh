@@ -17,11 +17,8 @@ ros2 launch barista_ros2_ff barista_turtlebot3_world_ff.launch.xml
 ################################################
 
 
-# Start Simulation + Barista client for FF
-ros2 launch barista_ros2_ff barista_world_ff.launch.xml
-
-# Start FF Server for fleet called "barista"
-ros2 launch barista_ros2_ff barista_world_ff_server.launch.xml
+# Start Simulation + Barista client + barista fleet Server for FF
+ros2 launch barista_ros2_ff main.launch.xml
 
 # Test the server command sending ( always change the ID, because it ha sto be unique)
 ros2 run ff_examples_ros2 send_destination_request.py -f barista -r barista_1 -x 1.725 -y -0.39 --yaw 0.0 -i 1
