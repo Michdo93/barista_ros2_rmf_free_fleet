@@ -30,8 +30,11 @@ def generate_launch_description():
     pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
 
     use_sim_time = LaunchConfiguration('use_sim_time', default='true')
-    x_pose = LaunchConfiguration('x_pose', default='-2.0')
-    y_pose = LaunchConfiguration('y_pose', default='-0.5')
+    # x_pose = LaunchConfiguration('x_pose', default='-2.0')
+    # y_pose = LaunchConfiguration('y_pose', default='-0.5')
+
+    x_pose = LaunchConfiguration('x_pose', default='8.105859')
+    y_pose = LaunchConfiguration('y_pose', default='-9.740719')
 
 
     gazebo_start = IncludeLaunchDescription(

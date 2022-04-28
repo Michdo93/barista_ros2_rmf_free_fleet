@@ -1,0 +1,6 @@
+<launch>
+
+    <node pkg="barista_ros2_ff" exec="battery_state_sim_barista.py" name="battery_state_sim_barista_node">
+    </node>
+
+</launch>

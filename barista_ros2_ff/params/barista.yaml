@@ -40,10 +40,12 @@ amcl:
     scan_topic: scan
     set_initial_pose: true
     initial_pose:
-      x: -1.8949996233
-      y: -0.419999837875
+      x: 8.105859
+      y: -9.740719
       z: 0.0
       a: -0.0208304
+
+
 
 amcl_map_client:
   ros__parameters:

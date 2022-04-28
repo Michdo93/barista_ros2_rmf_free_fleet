@@ -48,6 +48,7 @@
       <include>
         <uri>model://turtlebot3_world</uri>
       </include>
+      <pose>9.699500 -9.198589 0 0 0 0</pose>
     </model>
 
   </world>
