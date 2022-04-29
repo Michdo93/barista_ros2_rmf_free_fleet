@@ -33,7 +33,7 @@ def generate_launch_description():
     launch_file_dir = os.path.join(get_package_share_directory('barista_ros2_ff'), 'launch')
 
     # Names and poses of the robots    
-    robots = gen_robot_list(2)
+    robots = gen_robot_list(1)
 
     # We create the list of spawn robots commands
     spawn_robots_cmds = []

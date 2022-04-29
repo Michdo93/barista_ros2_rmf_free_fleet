@@ -22,14 +22,19 @@ def launch_setup(context, *args, **kwargs):
 
     # ROBOT STATE PUBLISHER
     ####### DATA INPUT ##########
-    xacro_file = 'barista_hexagons_asus_xtion_pro.urdf.xacro'
-    xacro_file = "barista.urdf"
-    #xacro_file = "box_bot.xacro"
-    package_description = "barista_description"
+    
+    #xacro_file = "barista.urdf"
+    #package_description = "barista_description"
+    #robot_desc_path = os.path.join(get_package_share_directory(package_description), "src/description/", xacro_file)
 
-    robot_desc_path = os.path.join(get_package_share_directory(package_description), "src/description/", xacro_file)
+    xacro_file = 'barista.xacro'
+    package_description = "barista_description"
+    robot_desc_path = os.path.join(get_package_share_directory(package_description), "robot", xacro_file)
 
     # Robot State Publisher
+    # We need to input namespace in xacro file
+    # xacro --inorder $(arg model) robot_name:=$(arg entity_name)
+    # xarco robot_desc_path robot_name:=entity_name
 
     robot_state_publisher_node = Node(
             package='robot_state_publisher',
