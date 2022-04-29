@@ -1,4 +1,4 @@
-#! /usr/bin/env python
+#! /usr/bin/env python3
 
 import rclpy
 from rclpy.node import Node
@@ -65,6 +65,7 @@ string serial_number     # The best approximation of the battery serial number
 
 """
 
+
 class BatterySim(Node):
 
     def __init__(self, battery_update_period=0.5, barista_number=1, nominal_current=5.0):
@@ -78,11 +79,9 @@ class BatterySim(Node):
         self.battery_msg = BatteryState()
         self.battery_msg_pub = self.create_publisher(
             BatteryState, '/battery_state', 1)
-        
-        self.timer = self.create_timer(battery_update_period, self.timer_callback)
 
-        
-
+        self.timer = self.create_timer(
+            battery_update_period, self.timer_callback)
 
     def timer_callback(self):
         self.update_pub_battery_values()
@@ -101,17 +100,19 @@ class BatterySim(Node):
         # We are discharging all the time in V1
         self.battery_msg.current = -1.0*self._nominal_current
 
-
-        # This means 100 Ah = 5 Amps X/for 20 hours 
+        # This means 100 Ah = 5 Amps X/for 20 hours
         self.battery_msg.capacity = 110.0
         self.battery_msg.design_capacity = 150.0
 
-        Max_Time_Working = self.battery_msg.design_capacity / abs(self.battery_msg.current)
-        Time_Left_working = Max_Time_Working - (self.time_battery_running / 3600.0)
-        
+        Max_Time_Working = self.battery_msg.design_capacity / \
+            abs(self.battery_msg.current)
+        Time_Left_working = Max_Time_Working - \
+            (self.time_battery_running / 3600.0)
+
         self.battery_msg.charge = self._nominal_current * Time_Left_working
 
-        self.battery_msg.percentage = (self.battery_msg.charge / self.battery_msg.design_capacity)
+        self.battery_msg.percentage = (
+            self.battery_msg.charge / self.battery_msg.design_capacity)
 
         # Status
         self.battery_msg.power_supply_status = self.battery_msg.POWER_SUPPLY_STATUS_DISCHARGING
@@ -120,13 +121,14 @@ class BatterySim(Node):
         self.battery_msg.present = True
 
         num_of_sim_cells = 10
-        self.battery_msg.cell_voltage = [self.battery_msg.voltage]*num_of_sim_cells
-        self.battery_msg.cell_temperature = [self.battery_msg.temperature]*num_of_sim_cells
+        self.battery_msg.cell_voltage = [
+            self.battery_msg.voltage]*num_of_sim_cells
+        self.battery_msg.cell_temperature = [
+            self.battery_msg.temperature]*num_of_sim_cells
         self.battery_msg.present = True
         self.battery_msg.location = "SIM-SLOT-1"
-        self.battery_msg.serial_number = "TheConstructs-Barista-"+str(self._barista_number)
-        
-        
+        self.battery_msg.serial_number = "TheConstructs-Barista-" + \
+            str(self._barista_number)
 
         self.battery_msg_pub.publish(self.battery_msg)
 
@@ -134,7 +136,7 @@ class BatterySim(Node):
 def main(args=None):
     rclpy.init(args=args)
     try:
-        battery_state_node = BatterySim(battery_update_period=0.5, 
+        battery_state_node = BatterySim(battery_update_period=0.5,
                                         barista_number=1,
                                         nominal_current=5.0)
 
