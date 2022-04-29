@@ -26,7 +26,7 @@
     <param name="dds_domain" value="42"/>
   </node>
 
-  <node name="barista_1_free_fleet_client_node" pkg="free_fleet_client_ros2"
+  <!-- <node name="barista_1_free_fleet_client_node" pkg="free_fleet_client_ros2"
       exec="free_fleet_client_ros2" output="both">
     <param name="fleet_name" value="barista"/>
     <param name="robot_name" value="barista_2"/>
@@ -39,7 +39,7 @@
     <param name="nav2_server_name" value="/navigate_to_pose"/>
     <param name="use_sim_time" value="True"/>
     <param name="dds_domain" value="42"/>
-  </node>
+  </node> -->
 
   <!-- launch the battery simulator -->
   <include file="$(find-pkg-share barista_ros2_ff)/launch/start_sim_battery.launch.xml"/>
