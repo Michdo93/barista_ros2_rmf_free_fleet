@@ -6,8 +6,7 @@
   <include file="$(find-pkg-share barista_ros2_ff)/launch/barista_multiple_world_ff.launch.xml"/>
 
   <!-- Start FF Server -->
-  <include file="$(find-pkg-share barista_ros2_ff)/launch/barista_world_ff_server.launch.xml"/>
+  <!-- <include file="$(find-pkg-share barista_ros2_ff)/launch/barista_world_ff_server.launch.xml"/> -->
 
 
 </launch>
-

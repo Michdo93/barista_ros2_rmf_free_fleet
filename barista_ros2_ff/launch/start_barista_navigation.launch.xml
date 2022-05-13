@@ -7,8 +7,7 @@
   <include file="$(find-pkg-share barista_ros2_navigation)/launch/navigation2.launch.py">
     <arg name="use_sim_time" value="True"/>
     <arg name="map" value="$(var map_file)"/>
-    <arg name="params_file" value="$(var param_dir)/barista.yaml"/>
+    <arg name="params_file" value="$(var param_dir)/barista_1.yaml"/>
   </include>
 
 </launch>
-

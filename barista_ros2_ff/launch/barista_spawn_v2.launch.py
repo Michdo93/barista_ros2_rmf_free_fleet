@@ -40,7 +40,8 @@ def launch_setup(context, *args, **kwargs):
             package='robot_state_publisher',
             executable='robot_state_publisher',
             name='robot_state_publisher',
-        parameters=[{'use_sim_time': True, 'robot_description': Command(['xacro ', robot_desc_path])}],
+            namespace=entity_name,
+        parameters=[{'frame_prefix': entity_name+'/', 'use_sim_time': True, 'robot_description': Command(['xacro ', robot_desc_path, ' robot_name:=', entity_name])}],
         output="screen"
     )
 
@@ -52,11 +53,12 @@ def launch_setup(context, *args, **kwargs):
         package='gazebo_ros',
         executable='spawn_entity.py',
         name='spawn_entity',
+        namespace=entity_name,
         output='screen',
         arguments=['-entity',
                    entity_name,
                    '-x', x_spawn, '-y', y_spawn,
-                   '-topic', '/robot_description'
+                   '-topic', 'robot_description'
                    ]
     )
 
