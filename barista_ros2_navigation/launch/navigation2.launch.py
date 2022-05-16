@@ -51,8 +51,6 @@ def generate_launch_description():
         'rviz',
         'nav2_default_view.rviz')
 
-    remappings = [('/cmd_vel', '/barista_1/cmd_vel')]
-
     return LaunchDescription([
         DeclareLaunchArgument(
             'map',
@@ -69,24 +67,11 @@ def generate_launch_description():
             default_value='false',
             description='Use simulation (Gazebo) clock if true'),
 
-        DeclareLaunchArgument(
-            'namespace',
-            default_value='barista_1',
-            description='Use barista namespace'),
-
-        DeclareLaunchArgument(
-            'use_namespace',
-            default_value='true',
-            description='Use barista namespace'),
-
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource([nav2_launch_file_dir, '/bringup_launch.py']),
             launch_arguments={
                 'map': map_dir,
                 'use_sim_time': use_sim_time,
-                'namespace': 'barista_1',
-                'use_namespace': 'true'
-                remappings=remappings
                 'params_file': param_dir}.items(),
         ),
 
