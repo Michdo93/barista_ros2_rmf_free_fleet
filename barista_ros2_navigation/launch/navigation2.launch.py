@@ -44,12 +44,17 @@ def generate_launch_description():
             'param',
             param_file_name))
 
+    barista_namespace = LaunchConfiguration("barista_namespace")
+
     nav2_launch_file_dir = os.path.join(get_package_share_directory('nav2_bringup'), 'launch')
 
-    rviz_config_dir = os.path.join(
+    default_file_name = "barista_X"
+    rviz_config_dir = LaunchConfiguration(
+        'rviz_file',
+        default=os.path.join(
         get_package_share_directory('barista_ros2_navigation'),
         'rviz',
-        'navigation_rviz_two_baristas.rviz')
+        'navigation_rviz_two_baristas_'+default_file_name+'.rviz'))
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -67,9 +72,18 @@ def generate_launch_description():
             default_value='false',
             description='Use simulation (Gazebo) clock if true'),
 
+        DeclareLaunchArgument("barista_namespace", default_value="", description="Top-level barista_namespace"),
+
+        DeclareLaunchArgument(
+            'rviz_file',
+            default_value=param_dir,
+            description='Full path to RVIZ file to load'),
+
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource([nav2_launch_file_dir, '/bringup_launch.py']),
             launch_arguments={
+                "namespace": barista_namespace,
+                "use_namespace": "True",
                 'map': map_dir,
                 'use_sim_time': use_sim_time,
                 'params_file': param_dir}.items(),
@@ -78,6 +92,7 @@ def generate_launch_description():
         Node(
             package='rviz2',
             executable='rviz2',
+            namespace= barista_namespace,
             name='rviz2',
             arguments=['-d', rviz_config_dir],
             parameters=[{'use_sim_time': use_sim_time}],
