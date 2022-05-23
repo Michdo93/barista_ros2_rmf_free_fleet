@@ -68,20 +68,33 @@ string serial_number     # The best approximation of the battery serial number
 
 class BatterySim(Node):
 
-    def __init__(self, battery_update_period=0.5, barista_number=1, nominal_current=5.0):
+    def __init__(self, battery_update_period=0.5, nominal_current=5.0):
         super().__init__('sub_node')
 
-        self._barista_number = barista_number
+        self.declare_parameter('barista_name', "barista_GENERIC")
+
         self._battery_update_period = battery_update_period
         self.time_battery_running = 0
         self._nominal_current = nominal_current
 
+        self.getting_params()
+
         self.battery_msg = BatteryState()
+
+        name_of_batery_topic = "/" + self.barista_name + "/" + 'battery_state'
+
         self.battery_msg_pub = self.create_publisher(
-            BatteryState, '/battery_state', 1)
+            BatteryState, name_of_batery_topic, 1)
 
         self.timer = self.create_timer(
             battery_update_period, self.timer_callback)
+
+    def getting_params(self):
+
+        self.barista_name = self.get_parameter(
+            'barista_name').get_parameter_value().string_value
+
+        self.get_logger().info("############### barista_name ==="+str(self.barista_name))
 
     def timer_callback(self):
         self.update_pub_battery_values()
@@ -127,8 +140,7 @@ class BatterySim(Node):
             self.battery_msg.temperature]*num_of_sim_cells
         self.battery_msg.present = True
         self.battery_msg.location = "SIM-SLOT-1"
-        self.battery_msg.serial_number = "TheConstructs-Barista-" + \
-            str(self._barista_number)
+        self.battery_msg.serial_number = "TheConstructs-" + self.barista_name
 
         self.battery_msg_pub.publish(self.battery_msg)
 
@@ -137,7 +149,6 @@ def main(args=None):
     rclpy.init(args=args)
     try:
         battery_state_node = BatterySim(battery_update_period=0.5,
-                                        barista_number=1,
                                         nominal_current=5.0)
 
         try:

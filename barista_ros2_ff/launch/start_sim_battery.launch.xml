@@ -1,6 +1,9 @@
 <launch>
 
-    <node pkg="barista_ros2_ff" exec="battery_state_sim_barista.py" name="battery_state_sim_barista_node">
+    <arg name="barista_name" default="barista_X"/>
+
+    <node pkg="barista_ros2_ff" exec="battery_state_sim_barista.py" name="$(var barista_name)_battery_state_node">
+        <param name="barista_name" value="$(var barista_name)"/>
     </node>
 
 </launch>
