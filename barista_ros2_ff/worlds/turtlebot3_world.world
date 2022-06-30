@@ -51,5 +51,26 @@
       <pose>9.699500 -9.198589 0 0 0 0</pose>
     </model>
 
+
+    <light name='user_point_light_2' type='point'>
+      <pose frame=''>9.5 -9.0 4.0 0 0 0</pose>
+      <diffuse>0.2 0.2 0.2 1</diffuse>
+      <specular>0.1 0.1 0.1 1</specular>
+      <attenuation>
+        <range>10</range>
+        <constant>0.5</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <cast_shadows>0</cast_shadows>
+      <direction>0 0 -1</direction>
+    </light>
+
+
+
+
+    
+
+
   </world>
 </sdf>

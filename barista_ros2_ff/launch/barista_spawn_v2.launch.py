@@ -27,7 +27,7 @@ def launch_setup(context, *args, **kwargs):
     #package_description = "barista_description"
     #robot_desc_path = os.path.join(get_package_share_directory(package_description), "src/description/", xacro_file)
 
-    xacro_file = 'barista.xacro'
+    xacro_file = 'mule_barista.xacro'
     package_description = "barista_description"
     robot_desc_path = os.path.join(get_package_share_directory(package_description), "robot", xacro_file)
 
