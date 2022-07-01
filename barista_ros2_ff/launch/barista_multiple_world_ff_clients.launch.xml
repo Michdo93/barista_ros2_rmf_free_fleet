@@ -1,0 +1,14 @@
+<?xml version='1.0' ?>
+<launch>
+
+  <!-- Start FF Server -->
+  <include file="$(find-pkg-share barista_ros2_ff)/launch/barista_world_ff_server.launch.xml"/>
+
+  <!-- We start the clienst for each barista-->
+  <include file="$(find-pkg-share barista_ros2_ff)/launch/start_multiple_ff_clients.launch.xml"/>
+
+  <!-- launch the battery simulator -->
+  <include file="$(find-pkg-share barista_ros2_ff)/launch/start_multiple_sim_battery.launch.xml"/>
+
+
+</launch>

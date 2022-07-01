@@ -9,20 +9,25 @@ from launch.substitutions import LaunchConfiguration, TextSubstitution
 from launch.actions import IncludeLaunchDescription
 from launch import LaunchDescription
 
-def gen_robot_list(number_of_robots):
+def gen_robot_list():
 
     robots = []
     pose_1 = [8.105859, -9.740719]
     pose_2 = [8.105859, -8.688673]
+    pose_3 = [8.4302, -7.6321]
 
-    pose_array = [pose_1,pose_2]
 
-    for i in range(number_of_robots):
-        if number_of_robots <= len(pose_array):
-            robot_name = "barista_"+str(i+1)
-            x_pos = pose_array[i][0]
-            y_pos = pose_array[i][1]
-            robots.append({'name': robot_name, 'x_pose': x_pos, 'y_pose': y_pos, 'z_pose': 0.1, 'Y_pose': 0.0})
+
+    pose_array = [pose_1,pose_2, pose_3]
+    robot_name_array = ["barista_1","barista_2","mule_1"]
+
+    for i in range(len(robot_name_array)):
+        print("########################################### = "+str(i))
+        print(str(robot_name_array))
+        robot_name = robot_name_array[i]
+        x_pos = pose_array[i][0]
+        y_pos = pose_array[i][1]
+        robots.append({'name': robot_name, 'x_pose': x_pos, 'y_pose': y_pos, 'z_pose': 0.1, 'Y_pose': 0.0})
 
     print("############### ROBOTS MULTI ARRAY="+str(robots))
 
@@ -33,7 +38,7 @@ def generate_launch_description():
     launch_file_dir = os.path.join(get_package_share_directory('barista_ros2_ff'), 'launch')
 
     # Names and poses of the robots    
-    robots = gen_robot_list(2)
+    robots = gen_robot_list()
 
     # We create the list of spawn robots commands
     spawn_robots_cmds = []
