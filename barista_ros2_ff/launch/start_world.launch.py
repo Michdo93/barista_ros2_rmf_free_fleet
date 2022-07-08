@@ -28,20 +28,29 @@ def generate_launch_description():
     map_package_path = get_package_share_directory(map_package)
     map_package_models_path = os.path.join(map_package_path, 'maps/turtle3_map/models')
 
+    # Add to path the models for Ingestors and Digestors
+    extra_models_package = "barista_extra_models"
+    extra_models_package_path = get_package_share_directory(extra_models_package)
+    extra_models_path = os.path.join(extra_models_package_path, 'models')
+
+
+    # Plugins
+    gazebo_plugins_name = "gazebo_plugins"
+    gazebo_plugins_name_path_install_dir = get_package_prefix(gazebo_plugins_name)
+
+    plugin_pkg = "rmf_robot_sim_gazebo_plugins"
+    plugin_dir = get_package_prefix(plugin_pkg)
+    
+
     if 'GAZEBO_MODEL_PATH' in os.environ:
-        os.environ['GAZEBO_MODEL_PATH'] =  os.environ['GAZEBO_MODEL_PATH'] + ':' + install_dir + '/share' + ':' + gazebo_models_path + ':' + map_package_models_path
+        os.environ['GAZEBO_MODEL_PATH'] =  os.environ['GAZEBO_MODEL_PATH'] + ':' + install_dir + '/share' + ':' + gazebo_models_path + ':' + map_package_models_path + ':' + extra_models_path
     else:
-        os.environ['GAZEBO_MODEL_PATH'] =  install_dir + "/share" + ':' + gazebo_models_path + ':' + map_package_models_path
+        os.environ['GAZEBO_MODEL_PATH'] =  install_dir + "/share" + ':' + gazebo_models_path + ':' + map_package_models_path+ ':' + extra_models_path
 
     if 'GAZEBO_PLUGIN_PATH' in os.environ:
-        os.environ['GAZEBO_PLUGIN_PATH'] = os.environ['GAZEBO_PLUGIN_PATH'] + ':' + install_dir + '/lib'
+        os.environ['GAZEBO_PLUGIN_PATH'] = os.environ['GAZEBO_PLUGIN_PATH'] + ':' + install_dir + '/lib' + ':' + gazebo_plugins_name_path_install_dir + '/lib'
     else:
-        os.environ['GAZEBO_PLUGIN_PATH'] = install_dir + '/lib'
-
-
-    
-
-    
+        os.environ['GAZEBO_PLUGIN_PATH'] = install_dir + '/lib' + ':' + plugin_dir + '/lib' + '/rmf_robot_sim_gazebo_plugins'
 
     print("GAZEBO MODELS PATH=="+str(os.environ["GAZEBO_MODEL_PATH"]))
     print("GAZEBO PLUGINS PATH=="+str(os.environ["GAZEBO_PLUGIN_PATH"]))

@@ -1,15 +1,17 @@
 #!/usr/bin/python3
 # -*- coding: utf-8 -*-
-import sys
 import os
 
-from ament_index_python.packages import get_package_share_directory, get_package_prefix
+from ament_index_python.packages import get_package_share_directory
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, TextSubstitution
+from launch.actions import DeclareLaunchArgument
 from launch.actions import IncludeLaunchDescription
 from launch import LaunchDescription
+from launch.actions import OpaqueFunction
 
-def gen_robot_list():
+
+def gen_robot_list(num_r):
 
     robots = []
     pose_1 = [8.105859, -9.740719]
@@ -21,7 +23,9 @@ def gen_robot_list():
     pose_array = [pose_1,pose_2, pose_3]
     robot_name_array = ["barista_1","barista_2","mule_1"]
 
-    for i in range(len(robot_name_array)):
+    number_of_robots = min(num_r, len(robot_name_array))
+
+    for i in range(number_of_robots):
         print("########################################### = "+str(i))
         print(str(robot_name_array))
         robot_name = robot_name_array[i]
@@ -33,12 +37,17 @@ def gen_robot_list():
 
     return robots 
 
-def generate_launch_description():
+
+def launch_setup(context, *args, **kwargs):
+
+    number_of_robots = int(LaunchConfiguration('number_of_robots').perform(context))
+
+
 
     launch_file_dir = os.path.join(get_package_share_directory('barista_ros2_ff'), 'launch')
 
     # Names and poses of the robots    
-    robots = gen_robot_list()
+    robots = gen_robot_list(number_of_robots)
 
     # We create the list of spawn robots commands
     spawn_robots_cmds = []
@@ -58,4 +67,16 @@ def generate_launch_description():
     for spawn_robot_cmd in spawn_robots_cmds:
         ld.add_action(spawn_robot_cmd)
 
-    return ld
+
+    return [ld]
+
+
+def generate_launch_description(): 
+
+    number_of_robots_arg = DeclareLaunchArgument('number_of_robots', default_value='1')
+
+
+    return LaunchDescription([
+        number_of_robots_arg,
+        OpaqueFunction(function = launch_setup)
+        ])

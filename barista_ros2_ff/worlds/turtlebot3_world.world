@@ -51,6 +51,33 @@
       <pose>9.699500 -9.198589 0 0 0 0</pose>
     </model>
 
+    <model name="bartender_dispenser_1">
+      <static>1</static>
+      <include>
+        <uri>model://bartender_dispenser</uri>
+      </include>
+      <pose>8.593634 -10.277875 0 0 0 0</pose>
+    </model>
+
+    <model name="portable_cup_2">
+      <static>0</static>
+      <include>
+        <uri>model://portable_cup_2</uri>
+      </include>
+      <pose>8.593634 -10.277875 0.825669 0 0 0</pose>
+    </model>
+
+
+    <model name="table_ingestor_1">
+      <static>1</static>
+      <include>
+        <uri>model://table_ingestor</uri>
+      </include>
+      <pose>10.796878 -10.290632 0 0 0 0</pose>
+    </model>
+
+    
+
 
     <light name='user_point_light_2' type='point'>
       <pose frame=''>9.5 -9.0 4.0 0 0 0</pose>
