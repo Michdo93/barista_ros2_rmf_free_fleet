@@ -43,10 +43,18 @@
       </ode>
     </physics>
 
-    <model name="turtlebot3_world">
+    <!-- <model name="turtlebot3_world">
       <static>1</static>
       <include>
         <uri>model://turtlebot3_world</uri>
+      </include>
+      <pose>9.699500 -9.198589 0 0 0 0</pose>
+    </model> -->
+
+    <model name="turtlebot_env">
+      <static>1</static>
+      <include>
+        <uri>model://turtlebot_env</uri>
       </include>
       <pose>9.699500 -9.198589 0 0 0 0</pose>
     </model>

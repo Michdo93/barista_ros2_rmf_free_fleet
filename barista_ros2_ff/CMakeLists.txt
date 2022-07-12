@@ -40,6 +40,7 @@ if (ament_cmake_FOUND)
       scripts/send_path_request.py
       scripts/send_mode_request.py
       scripts/battery_state_sim_barista.py
+      scripts/battery_state_sim_barista_v2.py
     DESTINATION lib/${PROJECT_NAME}
   )
 
