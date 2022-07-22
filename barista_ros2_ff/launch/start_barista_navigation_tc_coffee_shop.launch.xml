@@ -2,6 +2,6 @@
 <launch>
 
   <include file="$(find-pkg-share barista_ros2_ff)/launch/start_barista1_nav_tc_coffee_shop.launch.xml"/>
-  <include file="$(find-pkg-share barista_ros2_ff)/launch/start_barista2_nav_tc_coffee_shop.launch.xml"/>
+  <!-- <include file="$(find-pkg-share barista_ros2_ff)/launch/start_barista2_nav_tc_coffee_shop.launch.xml"/> -->
 
 </launch>
