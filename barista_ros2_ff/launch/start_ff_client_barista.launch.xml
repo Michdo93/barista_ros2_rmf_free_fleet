@@ -17,7 +17,7 @@
     <param name="robot_frame" value="$(var barista_name)/base_footprint"/>
     <param name="battery_state_topic" value="/$(var barista_name)/battery_state"/>
     <param name="nav2_server_name" value="/$(var barista_name)/navigate_to_pose"/>
-    <param name="use_sim_time" value="True"/>
+    <param name="use_sim_time" value="False"/>
     <param name="dds_domain" value="42"/>
   </node>
 
