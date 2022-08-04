@@ -1,6 +1,6 @@
 amcl:
   ros__parameters:
-    use_sim_time: True
+    use_sim_time: False
     alpha1: 0.2
     alpha2: 0.2
     alpha3: 0.2
@@ -40,10 +40,10 @@ amcl:
     scan_topic: scan
     set_initial_pose: true
     initial_pose:
-      x: 98.2424
-      y: -93.9402
+      x: 1.05
+      y: 4.07
       z: 0.0
-      a: -0.0208304
+      a: -0.01
 
 
 
@@ -188,7 +188,7 @@ local_costmap:
       width: 3
       height: 3
       resolution: 0.05
-      robot_radius: 0.1
+      robot_radius: 0.2
       plugins: ["obstacle_layer", "voxel_layer", "inflation_layer"]
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
@@ -237,18 +237,20 @@ local_costmap:
 global_costmap:
   global_costmap:
     ros__parameters:
+      
       update_frequency: 1.0
       publish_frequency: 1.0
       global_frame: map
       robot_base_frame: barista_1/base_link
-      use_sim_time: True
-      robot_radius: 0.1
+      use_sim_time: False
+      robot_radius: 0.2
       resolution: 0.05
       track_unknown_space: true
       plugins: ["static_layer", "obstacle_layer", "voxel_layer", "inflation_layer"]
       obstacle_layer:
         plugin: "nav2_costmap_2d::ObstacleLayer"
         enabled: True
+    
         observation_sources: scan
         scan:
           topic: /barista_1/scan
@@ -261,6 +263,8 @@ global_costmap:
           obstacle_max_range: 2.5
           obstacle_min_range: 0.0
       voxel_layer:
+
+
         plugin: "nav2_costmap_2d::VoxelLayer"
         enabled: True
         publish_voxel_map: True
@@ -283,6 +287,7 @@ global_costmap:
       static_layer:
         plugin: "nav2_costmap_2d::StaticLayer"
         map_subscribe_transient_local: True
+        enabled: true
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
@@ -298,7 +303,7 @@ global_costmap:
 map_server:
   ros__parameters:
     use_sim_time: False
-    yaml_filename: "tc_coffeeshop.yaml"
+    yaml_filename: "starbots.yaml"
 
 map_saver:
   ros__parameters:
@@ -338,7 +343,7 @@ recoveries_server:
     global_frame: barista_1/odom
     robot_base_frame: barista_1/base_link
     transform_timeout: 0.1
-    use_sim_time: true
+    use_sim_time: False
     simulate_ahead_time: 2.0
     max_rotational_vel: 1.0
     min_rotational_vel: 0.4
