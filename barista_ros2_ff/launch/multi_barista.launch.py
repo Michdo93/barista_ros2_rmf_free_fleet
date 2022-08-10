@@ -73,7 +73,7 @@ def launch_setup(context, *args, **kwargs):
 
 def generate_launch_description(): 
 
-    number_of_robots_arg = DeclareLaunchArgument('number_of_robots', default_value='1')
+    number_of_robots_arg = DeclareLaunchArgument('number_of_robots', default_value='3')
 
 
     return LaunchDescription([

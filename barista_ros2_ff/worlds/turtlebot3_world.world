@@ -48,7 +48,7 @@
       <include>
         <uri>model://turtlebot_env</uri>
       </include>
-      <pose>9.699500 -9.198589 0 0 0 0</pose>
+      <pose>9.699500 -9.198589 -0.044076 0 0 0</pose>
     </model>
 
     <model name="bartender_dispenser_1">
