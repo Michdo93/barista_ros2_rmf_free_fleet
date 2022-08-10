@@ -28,8 +28,6 @@ if (ament_cmake_FOUND)
   install(
     DIRECTORY
       launch
-      maps
-      params
       worlds
     DESTINATION share/${PROJECT_NAME}
   )

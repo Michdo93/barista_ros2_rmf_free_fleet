@@ -1,8 +1,0 @@
-<?xml version='1.0' ?>
-<launch>
-
-  <include file="$(find-pkg-share barista_ros2_ff)/launch/start_barista1_nav.launch.xml"/>
-  <include file="$(find-pkg-share barista_ros2_ff)/launch/start_barista2_nav.launch.xml"/>
-  <include file="$(find-pkg-share barista_ros2_ff)/launch/start_mule1_nav.launch.xml"/>
-
-</launch>
