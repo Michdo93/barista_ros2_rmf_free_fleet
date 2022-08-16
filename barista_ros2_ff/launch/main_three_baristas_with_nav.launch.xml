@@ -1,0 +1,11 @@
+<?xml version='1.0' ?>
+<launch>
+
+  <!-- Start World with Two baristas -->
+  <include file="$(find-pkg-share barista_gazebo)/launch/main_three_robots.launch.xml"/>
+  <!-- Start Navigation for 2 barsitas -->
+  <include file="$(find-pkg-share barista_ros2_navigation)/launch/start_barista_navigation_three.launch.xml">
+    <arg name="use_rviz" value="false"/>    
+  </include>
+
+</launch>
