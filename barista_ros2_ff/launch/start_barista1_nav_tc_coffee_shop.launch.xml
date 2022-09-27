@@ -1,7 +1,7 @@
 <?xml version='1.0' ?>
 <launch>
 
-  <arg name="map_file" default="$(find-pkg-share barista_ros2_ff)/maps/office_backroom.yaml"/>
+  <arg name="map_file" default="$(find-pkg-share barista_ros2_ff)/maps/theconstruc_office.yaml"/>
   <arg name="param_dir" default="$(find-pkg-share barista_ros2_ff)/params"/>
   <arg name="rviz_config_dir" default="$(find-pkg-share barista_ros2_navigation)/rviz"/>
 
