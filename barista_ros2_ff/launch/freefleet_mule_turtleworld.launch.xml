@@ -1,0 +1,11 @@
+<?xml version='1.0' ?>
+<launch>
+
+   <!-- Start All Server client for Free fleet -->
+    <include file="$(find-pkg-share barista_ros2_ff)/launch/mule_world_ff_server.launch.xml"/>
+    <include file="$(find-pkg-share barista_ros2_ff)/launch/start_ff_client_mule.launch.xml">
+        <arg name="mule_name" value="mule_1"/>
+    </include>
+
+
+</launch>

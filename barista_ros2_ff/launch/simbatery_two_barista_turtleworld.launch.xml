@@ -1,0 +1,12 @@
+<?xml version='1.0' ?>
+<launch>
+
+    <!-- Start Battery sim for Barista 1-->
+    <include file="$(find-pkg-share barista_ros2_ff)/launch/start_sim_battery.launch.xml">
+        <arg name="barista_name" value="barista_1"/>
+    </include>
+    <include file="$(find-pkg-share barista_ros2_ff)/launch/start_sim_battery.launch.xml">
+        <arg name="barista_name" value="barista_2"/>
+    </include>
+
+</launch>

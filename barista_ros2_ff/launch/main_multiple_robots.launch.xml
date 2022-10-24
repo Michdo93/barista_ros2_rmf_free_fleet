@@ -1,8 +1,0 @@
-<?xml version='1.0' ?>
-<launch>
-
-
-  <!-- Start FF Client and simulation -->
-  <include file="$(find-pkg-share barista_ros2_ff)/launch/barista_multiple_world_ff.launch.xml"/>
-
-</launch>

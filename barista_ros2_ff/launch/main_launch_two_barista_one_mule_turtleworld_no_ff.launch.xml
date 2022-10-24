@@ -1,0 +1,10 @@
+<?xml version='1.0' ?>
+<launch>
+
+    <!-- Start World and spawn ONE ROBOT in turtlebot environment with tables -->
+    <include file="$(find-pkg-share barista_gazebo)/launch/main_three_robots_turtleworld.launch.xml"/>
+
+    <!-- We launch the Navigation for barista_1 in Turtleworld -->
+    <include file="$(find-pkg-share main_navigation)/launch/start_nav_barista_1_2_mule_turtleworld.launch.xml"/>
+
+</launch>

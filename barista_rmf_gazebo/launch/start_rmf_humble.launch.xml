@@ -1,0 +1,23 @@
+<?xml version='1.0' ?>
+
+<launch>
+  <arg name="use_sim_time" default="false"/>
+
+  <!-- Common launch -->
+  <include file="$(find-pkg-share rmf_demos)/common.launch.xml">
+    <arg name="use_sim_time" value="true"/>
+    <arg name="viz_config_file" value ="$(find-pkg-share barista_rmf_gazebo)/rviz_config/humble.rviz"/>
+    <arg name="config_file" value="$(find-pkg-share barista_rmf_gazebo)/rmf_config/multirobot_turtle3_map.building.yaml"/>
+    <arg name="dashboard_config_file" value="$(find-pkg-share rmf_demos_dashboard_resources)/clinic/dashboard_config.json"/>
+  </include>
+
+  <!-- DeliveryRobot fleet adapter -->
+  <group>
+    <include file="$(find-pkg-share rmf_demos_fleet_adapter)/launch/fleet_adapter.launch.xml">
+      <arg name="use_sim_time" value="$(var use_sim_time)"/>
+      <arg name="nav_graph_file" value="$(find-pkg-share barista_rmf_gazebo)/maps/multirobot_turtle3_map/nav_graphs/0.yaml" />
+      <arg name="config_file" value="$(find-pkg-share barista_rmf_gazebo)/adapter_config/barista_config.yaml"/>
+    </include>
+  </group>
+
+</launch>
