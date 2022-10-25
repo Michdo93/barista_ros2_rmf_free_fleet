@@ -7,10 +7,4 @@
     <!-- We launch the Navigation for barista_1 in Turtleworld -->
     <include file="$(find-pkg-share main_navigation)/launch/start_nav_barista_1_2_turtleworld.launch.xml"/>
 
-   <!-- Start All Server client for Free fleet -->
-    <include file="$(find-pkg-share barista_ros2_ff)/launch/freefleet_two_barista_turtleworld.launch.xml"/>
-    
-    <!-- Start Battery sim for Barista 1-->
-    <include file="$(find-pkg-share barista_ros2_ff)/launch/simbatery_two_barista_turtleworld.launch.xml"/>
-
 </launch>
